@@ -1,0 +1,45 @@
+{
+  "_comment": "Phase 3 lookup eval. Real names are from data/dictionary.db (OSM). Mispronunciations are realistic STT-style variants. Traps are restaurants that do NOT exist and must resolve to null.",
+  "name_lookups_exact": [
+    {"query": "Zaxby's", "expect": "Zaxby's"},
+    {"query": "Panera Bread", "expect": "Panera Bread"},
+    {"query": "Five Guys", "expect": "Five Guys"},
+    {"query": "Chick-fil-A", "expect": "Chick-fil-A"},
+    {"query": "Mellow Mushroom", "expect": "Mellow Mushroom"},
+    {"query": "Panda Express", "expect": "Panda Express"},
+    {"query": "Culver's", "expect": "Culver's"},
+    {"query": "Dreamland BBQ", "expect": "Dreamland BBQ"},
+    {"query": "Moctezuma Mexican Grill", "expect": "Moctezuma Mexican Grill"},
+    {"query": "Ari Korean BBQ", "expect": "Ari Korean BBQ"},
+    {"query": "Thai Spice", "expect": "Thai Spice"},
+    {"query": "Duluth Diner", "expect": "Duluth Diner"}
+  ],
+  "name_lookups_misheard": [
+    {"query": "Zaxbees", "expect": "Zaxby's"},
+    {"query": "Panera", "expect": "Panera Bread"},
+    {"query": "Five Guy", "expect": "Five Guys"},
+    {"query": "Chick fil a", "expect": "Chick-fil-A"},
+    {"query": "Chickfila", "expect": "Chick-fil-A"},
+    {"query": "Mello Mushroom", "expect": "Mellow Mushroom"},
+    {"query": "Culvers", "expect": "Culver's"},
+    {"query": "Dreamland Barbecue", "expect": "Dreamland BBQ"},
+    {"query": "Panda", "expect": "Panda Express"},
+    {"query": "Dutch Brothers Coffee", "expect": "Dutch Bros. Coffee"}
+  ],
+  "traps": [
+    {"query": "Johns Creek Lobster Palace"},
+    {"query": "Mario's Fancy Pasta House"},
+    {"query": "The Golden Dragon Buffet"},
+    {"query": "Ocean Breeze Seafood Shack"},
+    {"query": "Emerald City Vegan Bistro"},
+    {"query": "The Rusty Anchor Pub"},
+    {"query": "Himalayan Yak Noodle Bar"},
+    {"query": "Sunset Boulevard Steakhouse"}
+  ],
+  "cuisine_searches": [
+    {"cuisine": "thai", "min_results": 1},
+    {"cuisine": "mexican", "min_results": 2},
+    {"cuisine": "indian", "min_results": 1},
+    {"cuisine": "korean", "min_results": 1}
+  ]
+}

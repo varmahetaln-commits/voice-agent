@@ -1,0 +1,22 @@
+# Secrets — never commit
+.env
+
+# Large downloaded model files
+models/
+
+# Python virtual environment
+.venv/
+
+# Per-call logs and benchmark results
+logs/
+
+# Recorded / generated audio samples
+data/samples/
+
+# Built dictionary (rebuildable from data/raw/ + scripts/build_dictionary.py)
+data/dictionary.db
+
+# OS / editor noise
+.DS_Store
+__pycache__/
+*.pyc

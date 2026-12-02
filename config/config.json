@@ -1,0 +1,17 @@
+{
+  "city": "Johns Creek, GA",
+  "timezone": "America/New_York",
+  "ollama_url": "http://localhost:11434",
+  "llm_models": ["llama3.2:3b", "qwen2.5:1.5b"],
+  "num_ctx": 2048,
+  "stt_models": ["small.en-q5_1", "base.en"],
+  "tts_voice": "en_US-lessac-medium",
+  "tts_engine": "kokoro",
+  "kokoro_voice": "af_heart",
+  "memory_cap_gb": 4.5,
+  "other_components_estimate_gb": 0.6,
+  "latency_targets": {"p50_first_audio_s": 1.5, "p95_first_audio_s": 2.5},
+  "end_of_turn_silence_ms": 600,
+  "hangup_grace_ms": 1500,
+  "max_concurrent_calls": 1
+}

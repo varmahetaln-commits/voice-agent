@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bash scripts/setup_phase0.sh)",
+      "Bash(RUN_BENCH=n bash scripts/setup_phase0.sh)",
+      "Bash(.venv/bin/python scripts/phase0_bench.py)",
+      "Bash(ollama list)",
+      "Bash(ollama ps)",
+      "Bash(memory_pressure)",
+      "Bash(sw_vers)",
+      "Bash(sysctl -n hw.memsize)",
+      "Bash(uname -m)"
+    ],
+    "deny": [
+      "Read(./.env)"
+    ]
+  }
+}

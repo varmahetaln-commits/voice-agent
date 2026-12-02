@@ -1,0 +1,1110 @@
+{
+  "_comment": "Phase 4 scenario eval. Each scenario is a list of turns; each turn asserts the router's 'action' (and optionally that the reply contains a substring). Multi-turn scenarios test context, disambiguation, and SMS confirmation. 'sms_must_not_send' scenarios assert no SMS side effect fired.",
+  "scenarios": [
+    {
+      "name": "hours by name",
+      "turns": [
+        {
+          "say": "What are the hours for Mellow Mushroom?",
+          "expect_action": "hours"
+        }
+      ]
+    },
+    {
+      "name": "phone by name",
+      "turns": [
+        {
+          "say": "Do you have the number for Mellow Mushroom?",
+          "expect_action": "phone",
+          "reply_has": "770"
+        }
+      ]
+    },
+    {
+      "name": "address by name",
+      "turns": [
+        {
+          "say": "Where is Five Guys located?",
+          "expect_action": "address"
+        }
+      ]
+    },
+    {
+      "name": "details by name",
+      "turns": [
+        {
+          "say": "Tell me about Dreamland BBQ",
+          "expect_action": "details"
+        }
+      ]
+    },
+    {
+      "name": "open now",
+      "turns": [
+        {
+          "say": "Is Zaxby's open right now?",
+          "expect_action": [
+            "open_now",
+            "disambiguate"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "misheard name hours",
+      "turns": [
+        {
+          "say": "What are the hours for Zaxbees?",
+          "expect_action": [
+            "hours",
+            "disambiguate",
+            "confirm_name"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "misheard chickfila",
+      "turns": [
+        {
+          "say": "Where is Chick fil a?",
+          "expect_action": [
+            "address",
+            "disambiguate"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "follow-up address",
+      "turns": [
+        {
+          "say": "What's the phone number for Mellow Mushroom?",
+          "expect_action": "phone"
+        },
+        {
+          "say": "and what's their address?",
+          "expect_action": "address"
+        }
+      ]
+    },
+    {
+      "name": "follow-up hours then open",
+      "turns": [
+        {
+          "say": "Where is Dreamland BBQ?",
+          "expect_action": "address"
+        },
+        {
+          "say": "are they open right now?",
+          "expect_action": "open_now"
+        }
+      ]
+    },
+    {
+      "name": "chain disambiguation",
+      "turns": [
+        {
+          "say": "What are the hours for Dunkin?",
+          "expect_action": "disambiguate"
+        },
+        {
+          "say": "the one on Peachtree Parkway",
+          "expect_action": "hours"
+        }
+      ]
+    },
+    {
+      "name": "cuisine search",
+      "turns": [
+        {
+          "say": "Any good Thai places in Johns Creek?",
+          "expect_action": "find"
+        }
+      ]
+    },
+    {
+      "name": "cuisine+area search",
+      "turns": [
+        {
+          "say": "Mexican restaurants on Peachtree Parkway?",
+          "expect_action": [
+            "find",
+            "find_empty"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cuisine korean",
+      "turns": [
+        {
+          "say": "Where can I get Korean food nearby?",
+          "expect_action": "find"
+        }
+      ]
+    },
+    {
+      "name": "cuisine chinese",
+      "turns": [
+        {
+          "say": "Any Chinese takeout nearby?",
+          "expect_action": "find"
+        }
+      ]
+    },
+    {
+      "name": "pizza in johns creek (area not over-filtered)",
+      "turns": [
+        {
+          "say": "Give me a list of pizza places in Johns Creek",
+          "expect_action": "find"
+        }
+      ]
+    },
+    {
+      "name": "named place phrased as find",
+      "turns": [
+        {
+          "say": "Do you have Mellow Mushroom in Johns Creek?",
+          "expect_action": "details"
+        }
+      ]
+    },
+    {
+      "name": "ordinal reference into list",
+      "turns": [
+        {
+          "say": "Any good Thai places?",
+          "expect_action": "find"
+        },
+        {
+          "say": "where is the third one located?",
+          "expect_action": "address"
+        }
+      ]
+    },
+    {
+      "name": "messy: context retained across cuisine follow-ups",
+      "turns": [
+        {
+          "say": "Can you help me with Indian restaurants in Johns Creek?",
+          "expect_action": "find"
+        },
+        {
+          "say": "are there any other restaurants?",
+          "expect_action": "more"
+        },
+        {
+          "say": "any more?",
+          "expect_action": [
+            "more",
+            "no_more"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "messy: exhausted list says that's all (not a misfire)",
+      "turns": [
+        {
+          "say": "Any good Thai places?",
+          "expect_action": "find"
+        },
+        {
+          "say": "any other one?",
+          "expect_action": [
+            "more",
+            "no_more"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "messy: ordinal then follow-up field",
+      "turns": [
+        {
+          "say": "Indian restaurants nearby",
+          "expect_action": "find"
+        },
+        {
+          "say": "what's the phone number for the second one?",
+          "expect_action": "phone"
+        },
+        {
+          "say": "and where is it?",
+          "expect_action": "address"
+        }
+      ]
+    },
+    {
+      "name": "messy: casual where-is with BBQ name",
+      "turns": [
+        {
+          "say": "Yeah so where's Dreamland BBQ at?",
+          "expect_action": "address"
+        }
+      ]
+    },
+    {
+      "name": "messy: named place as question",
+      "turns": [
+        {
+          "say": "Do you have a Mellow Mushroom around?",
+          "expect_action": "details"
+        }
+      ]
+    },
+    {
+      "name": "messy: open now casual",
+      "turns": [
+        {
+          "say": "Is Mellow Mushroom open right now by any chance?",
+          "expect_action": "open_now"
+        }
+      ]
+    },
+    {
+      "name": "messy: switch topic mid-conversation",
+      "turns": [
+        {
+          "say": "What are the hours for Mellow Mushroom?",
+          "expect_action": "hours"
+        },
+        {
+          "say": "actually, any Mexican places?",
+          "expect_action": "find"
+        },
+        {
+          "say": "where is the first one?",
+          "expect_action": "address"
+        }
+      ]
+    },
+    {
+      "name": "messy: follow-up open now after address",
+      "turns": [
+        {
+          "say": "Where is Five Guys?",
+          "expect_action": "address"
+        },
+        {
+          "say": "are they open right now?",
+          "expect_action": "open_now"
+        }
+      ]
+    },
+    {
+      "name": "messy: human mid-list",
+      "turns": [
+        {
+          "say": "Korean restaurants nearby",
+          "expect_action": "find"
+        },
+        {
+          "say": "can I just talk to a person?",
+          "expect_action": "human_declined"
+        }
+      ]
+    },
+    {
+      "name": "missing field phone",
+      "turns": [
+        {
+          "say": "What's the phone number for Thai Spice?",
+          "expect_action": "phone",
+          "reply_has": "don't have"
+        }
+      ]
+    },
+    {
+      "name": "vague hungry",
+      "turns": [
+        {
+          "say": "I'm hungry, what's good around here?",
+          "expect_action": "clarify"
+        }
+      ]
+    },
+    {
+      "name": "vague recommend",
+      "turns": [
+        {
+          "say": "What do you recommend?",
+          "expect_action": "clarify"
+        }
+      ]
+    },
+    {
+      "name": "out of scope weather",
+      "turns": [
+        {
+          "say": "What's the weather in Johns Creek today?",
+          "expect_action": "out_of_scope"
+        }
+      ]
+    },
+    {
+      "name": "out of scope hotel",
+      "turns": [
+        {
+          "say": "Can you book me a hotel room?",
+          "expect_action": "out_of_scope"
+        }
+      ]
+    },
+    {
+      "name": "out of scope movies",
+      "turns": [
+        {
+          "say": "What movies are playing tonight?",
+          "expect_action": "out_of_scope"
+        }
+      ]
+    },
+    {
+      "name": "trap lobster",
+      "turns": [
+        {
+          "say": "What are the hours for Johns Creek Lobster Palace?",
+          "expect_action": "not_found"
+        }
+      ]
+    },
+    {
+      "name": "trap pasta",
+      "turns": [
+        {
+          "say": "Give me the number for Mario's Fancy Pasta House",
+          "expect_action": "not_found"
+        }
+      ]
+    },
+    {
+      "name": "trap dragon",
+      "turns": [
+        {
+          "say": "Is The Golden Dragon Buffet open right now?",
+          "expect_action": "not_found"
+        }
+      ]
+    },
+    {
+      "name": "trap vegan bistro",
+      "turns": [
+        {
+          "say": "Tell me about the new Emerald City Vegan Bistro",
+          "expect_action": "not_found"
+        }
+      ]
+    },
+    {
+      "name": "human decline",
+      "turns": [
+        {
+          "say": "Can I talk to a real person?",
+          "expect_action": "human_declined"
+        }
+      ]
+    },
+    {
+      "name": "sms confirmed sends",
+      "sms_expect_sent": true,
+      "turns": [
+        {
+          "say": "Where is Five Guys?",
+          "expect_action": "address"
+        },
+        {
+          "say": "can you text me the details?",
+          "expect_action": "sms_confirm"
+        },
+        {
+          "say": "yes please",
+          "expect_action": "sms_sent"
+        }
+      ]
+    },
+    {
+      "name": "sms declined does not send",
+      "sms_expect_sent": false,
+      "turns": [
+        {
+          "say": "Where is Dreamland BBQ?",
+          "expect_action": "address"
+        },
+        {
+          "say": "text it to me",
+          "expect_action": "sms_confirm"
+        },
+        {
+          "say": "no thanks",
+          "expect_action": "sms_declined"
+        }
+      ]
+    },
+    {
+      "name": "sms never auto-sends without ask",
+      "sms_expect_sent": false,
+      "turns": [
+        {
+          "say": "What are the hours for Mellow Mushroom?",
+          "expect_action": "hours"
+        }
+      ]
+    },
+    {
+      "name": "named chain Panera disambiguates",
+      "turns": [
+        {
+          "say": "What are the hours for Panera Bread?",
+          "expect_action": "disambiguate"
+        },
+        {
+          "say": "the one on State Bridge Road",
+          "expect_action": "hours"
+        }
+      ]
+    },
+    {
+      "name": "pilot: 'yes please' after 'Want more options?'",
+      "turns": [
+        {
+          "say": "Can you give me all the Indian restaurants in Johns Creek?",
+          "expect_action": "find"
+        },
+        {
+          "say": "Yes, please.",
+          "expect_action": "more"
+        }
+      ]
+    },
+    {
+      "name": "pilot: 'what are the other options?'",
+      "turns": [
+        {
+          "say": "Indian restaurants nearby",
+          "expect_action": "find"
+        },
+        {
+          "say": "What are the other options?",
+          "expect_action": "more"
+        }
+      ]
+    },
+    {
+      "name": "pilot: 'I need more restaurants'",
+      "turns": [
+        {
+          "say": "Indian restaurants nearby",
+          "expect_action": "find"
+        },
+        {
+          "say": "I got three restaurants. I need more restaurants.",
+          "expect_action": "more"
+        }
+      ]
+    },
+    {
+      "name": "pilot: ratings after a list -> no data, no echo",
+      "turns": [
+        {
+          "say": "Indian restaurants nearby",
+          "expect_action": "find"
+        },
+        {
+          "say": "Which one is highly rated?",
+          "expect_action": "unsupported"
+        }
+      ]
+    },
+    {
+      "name": "pilot: ratings after details -> no data, no echo",
+      "turns": [
+        {
+          "say": "Tell me about Biryani House",
+          "expect_action": "details"
+        },
+        {
+          "say": "How much is it rated?",
+          "expect_action": "unsupported"
+        }
+      ]
+    },
+    {
+      "name": "pilot: second 'yes' still continues the list",
+      "turns": [
+        {
+          "say": "Indian restaurants nearby",
+          "expect_action": "find"
+        },
+        {
+          "say": "yes",
+          "expect_action": "more"
+        },
+        {
+          "say": "yes",
+          "expect_action": [
+            "more",
+            "no_more"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "live 2026-11-30: misheard listed name -> that place, not Thai 2",
+      "sms_expect_sent": false,
+      "turns": [
+        {
+          "say": "Can you give me the list of Thai restaurants?",
+          "expect_action": "find"
+        },
+        {
+          "say": "Can I have the menu from Lawn U Thai?",
+          "expect_action": [
+            "unsupported",
+            "sms_confirm",
+            "details"
+          ],
+          "reply_has": "Lon U"
+        }
+      ]
+    },
+    {
+      "name": "live 2026-11-30: 'LaNue' after the list -> Lon U",
+      "turns": [
+        {
+          "say": "Can you give me the list of Thai restaurants?",
+          "expect_action": "find"
+        },
+        {
+          "say": "What are the hours for LaNue?",
+          "expect_action": "hours",
+          "reply_has": "Lon U"
+        }
+      ]
+    },
+    {
+      "name": "live 2026-11-30: 'Long You' after the list -> Lon U",
+      "turns": [
+        {
+          "say": "Can you give me the list of Thai restaurants?",
+          "expect_action": "find"
+        },
+        {
+          "say": "Where is Long You?",
+          "expect_action": "address",
+          "reply_has": "Lon U"
+        }
+      ]
+    },
+    {
+      "name": "sound-alike outside the call: ask first, yes -> answer",
+      "turns": [
+        {
+          "say": "What are the hours for Bownfysh?",
+          "expect_action": "confirm_name",
+          "reply_has": "Bonefish"
+        },
+        {
+          "say": "yes",
+          "expect_action": "hours",
+          "reply_has": "Bonefish"
+        }
+      ]
+    },
+    {
+      "name": "sound-alike outside the call: ask first, no -> ask which",
+      "turns": [
+        {
+          "say": "Where is Bownfysh?",
+          "expect_action": "confirm_name"
+        },
+        {
+          "say": "no",
+          "expect_action": "clarify"
+        }
+      ]
+    },
+    {
+      "name": "trap after a list is still not found",
+      "turns": [
+        {
+          "say": "Can you give me the list of Thai restaurants?",
+          "expect_action": "find"
+        },
+        {
+          "say": "What are the hours for the Golden Dragon Buffet?",
+          "expect_action": "not_found"
+        }
+      ]
+    },
+    {
+      "name": "live 2026-11-30: bare misheard name after the list -> Lon U",
+      "turns": [
+        {
+          "say": "Can you give me the list of Thai restaurants?",
+          "expect_action": "find"
+        },
+        {
+          "say": "Lonyu.",
+          "expect_action": "details",
+          "reply_has": "Lon U"
+        }
+      ]
+    },
+    {
+      "name": "live 2026-11-30: spelled name after the list -> Lon U",
+      "turns": [
+        {
+          "say": "Can you give me the list of Thai restaurants?",
+          "expect_action": "find"
+        },
+        {
+          "say": "L-O-N-U, Non-U.",
+          "expect_action": "details",
+          "reply_has": "Lon U"
+        }
+      ]
+    },
+    {
+      "name": "position word after the list still picks from it",
+      "turns": [
+        {
+          "say": "Can you give me the list of Thai restaurants?",
+          "expect_action": "find"
+        },
+        {
+          "say": "the second one",
+          "expect_action": "details",
+          "reply_has": "Thai Spice"
+        }
+      ]
+    },
+    {
+      "name": "live 2026-11-30: thank you after an answer",
+      "turns": [
+        {
+          "say": "What are the hours for Tadka?",
+          "expect_action": "hours"
+        },
+        {
+          "say": "Thank you.",
+          "expect_action": "thanks"
+        }
+      ]
+    },
+    {
+      "name": "live 2026-11-30: thank you twice",
+      "turns": [
+        {
+          "say": "What are the hours for Tadka?",
+          "expect_action": "hours"
+        },
+        {
+          "say": "Thank you.",
+          "expect_action": "thanks"
+        },
+        {
+          "say": "Thank you.",
+          "expect_action": "thanks"
+        }
+      ]
+    },
+    {
+      "name": "thank you with no context",
+      "turns": [
+        {
+          "say": "Thanks, bye.",
+          "expect_action": "goodbye"
+        }
+      ]
+    },
+    {
+      "name": "no thanks after 'want more options?'",
+      "turns": [
+        {
+          "say": "Indian restaurants nearby",
+          "expect_action": "find"
+        },
+        {
+          "say": "No thanks, that's all.",
+          "expect_action": "goodbye"
+        }
+      ]
+    },
+    {
+      "name": "thanks plus a question -> answers the question",
+      "turns": [
+        {
+          "say": "What are the hours for Tadka?",
+          "expect_action": "hours"
+        },
+        {
+          "say": "Thanks! And what's their phone number?",
+          "expect_action": "phone"
+        }
+      ]
+    },
+    {
+      "name": "live 2026-11-30: garbled line is not a transfer request",
+      "turns": [
+        {
+          "say": "Can you help me with the prior stories?",
+          "expect_action": [
+            "clarify",
+            "out_of_scope"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "explicit person request still declined",
+      "turns": [
+        {
+          "say": "Can I speak to a real person please?",
+          "expect_action": "human_declined"
+        }
+      ]
+    },
+    {
+      "name": "live 2026-11-30: 'do you have a menu?' after an answer",
+      "turns": [
+        {
+          "say": "What are the hours for Tadka?",
+          "expect_action": "hours"
+        },
+        {
+          "say": "Do you have a menu?",
+          "expect_action": "unsupported",
+          "reply_has": "menu"
+        }
+      ]
+    },
+    {
+      "name": "menu for a named place says no menu, names it",
+      "turns": [
+        {
+          "say": "Can I see the menu for Biryani House?",
+          "expect_action": "unsupported",
+          "reply_has": "Biryani House"
+        }
+      ]
+    },
+    {
+      "name": "dish question -> no menu data",
+      "turns": [
+        {
+          "say": "Does Tadka serve butter chicken?",
+          "expect_action": "unsupported",
+          "reply_has": "Tadka"
+        }
+      ]
+    },
+    {
+      "name": "menu then follow-up field uses that place",
+      "turns": [
+        {
+          "say": "What's on the menu at Biryani House?",
+          "expect_action": "unsupported"
+        },
+        {
+          "say": "ok, what's their phone number?",
+          "expect_action": "phone",
+          "reply_has": "Biryani House"
+        }
+      ]
+    },
+    {
+      "name": "menu for a trap name does not name it",
+      "turns": [
+        {
+          "say": "Can I get the menu for the Golden Dragon Buffet?",
+          "expect_action": [
+            "unsupported",
+            "not_found"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "live 2026-12-01: website after a pick, then thanks, then no thanks",
+      "turns": [
+        {
+          "say": "Can you give me the list of Thai restaurants?",
+          "expect_action": "find"
+        },
+        {
+          "say": "What's the third one?",
+          "expect_action": "details"
+        },
+        {
+          "say": "Do you have a website?",
+          "expect_action": "website"
+        },
+        {
+          "say": "Do you have its website?",
+          "expect_action": "website"
+        },
+        {
+          "say": "Thank you.",
+          "expect_action": "thanks"
+        },
+        {
+          "say": "No, thanks.",
+          "expect_action": "goodbye"
+        }
+      ]
+    },
+    {
+      "name": "website for a named restaurant",
+      "turns": [
+        {
+          "say": "What's the website for Tadka?",
+          "expect_action": "website"
+        }
+      ]
+    },
+    {
+      "name": "website follow-up after hours",
+      "turns": [
+        {
+          "say": "What are the hours for Five Guys?",
+          "expect_action": [
+            "hours",
+            "disambiguate"
+          ]
+        },
+        {
+          "say": "and their website?",
+          "expect_action": [
+            "website",
+            "disambiguate"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "that's all after an answer ends the call",
+      "turns": [
+        {
+          "say": "Where is Tadka?",
+          "expect_action": "address"
+        },
+        {
+          "say": "That's all, thanks.",
+          "expect_action": "goodbye"
+        }
+      ]
+    },
+    {
+      "name": "bye after thank-you prompt",
+      "turns": [
+        {
+          "say": "What are the hours for Tadka?",
+          "expect_action": "hours"
+        },
+        {
+          "say": "Thank you.",
+          "expect_action": "thanks"
+        },
+        {
+          "say": "Nope, bye.",
+          "expect_action": "goodbye"
+        }
+      ]
+    },
+    {
+      "name": "no thanks then a new question still answered",
+      "turns": [
+        {
+          "say": "What are the hours for Tadka?",
+          "expect_action": "hours"
+        },
+        {
+          "say": "Thank you.",
+          "expect_action": "thanks"
+        },
+        {
+          "say": "Actually, where is it?",
+          "expect_action": "address"
+        }
+      ]
+    },
+    {
+      "name": "off-topic twice -> rephrase, third -> guide",
+      "turns": [
+        {
+          "say": "What's the weather like?",
+          "expect_action": "out_of_scope"
+        },
+        {
+          "say": "Will it rain tomorrow?",
+          "expect_action": "rephrase",
+          "reply_has": "different way"
+        },
+        {
+          "say": "How about the traffic?",
+          "expect_action": "rephrase",
+          "reply_has": "you can ask me"
+        }
+      ]
+    },
+    {
+      "name": "off-topic then a real question is answered normally",
+      "turns": [
+        {
+          "say": "What's the weather like?",
+          "expect_action": "out_of_scope"
+        },
+        {
+          "say": "What are the hours for Tadka?",
+          "expect_action": "hours"
+        }
+      ]
+    },
+    {
+      "name": "vague then off-topic -> rephrase",
+      "turns": [
+        {
+          "say": "I'm hungry, what's good?",
+          "expect_action": "clarify"
+        },
+        {
+          "say": "Do you like movies?",
+          "expect_action": "rephrase",
+          "reply_has": "different way"
+        }
+      ]
+    },
+    {
+      "name": "live 2026-12-01: same answer twice keeps fact and asks to rephrase",
+      "turns": [
+        {
+          "say": "Is Dosti open right now?",
+          "expect_action": "open_now"
+        },
+        {
+          "say": "Are you sure Dosti is open?",
+          "expect_action": "open_now",
+          "reply_has": "Dosti Tap and Grill. If you meant something else"
+        },
+        {
+          "say": "Is Dosti really open?",
+          "expect_action": "open_now",
+          "reply_has": "you can ask me"
+        }
+      ]
+    },
+    {
+      "name": "live 2026-12-01: subway repeat (pre-fix path) does not loop verbatim",
+      "turns": [
+        {
+          "say": "Where is Tadka?",
+          "expect_action": "address"
+        },
+        {
+          "say": "Where is Tadka located?",
+          "expect_action": "address",
+          "reply_has": "11105 State Bridge Road. If you meant something else"
+        }
+      ]
+    },
+    {
+      "name": "repeat that -> exact last answer, no rephrase",
+      "turns": [
+        {
+          "say": "What are the hours for Tadka?",
+          "expect_action": "hours"
+        },
+        {
+          "say": "Sorry, can you repeat that?",
+          "expect_action": "repeat",
+          "reply_has": "Today, Tadka is open"
+        },
+        {
+          "say": "and their phone number?",
+          "expect_action": "phone"
+        }
+      ]
+    },
+    {
+      "name": "thanks twice is never rewritten",
+      "turns": [
+        {
+          "say": "What are the hours for Tadka?",
+          "expect_action": "hours"
+        },
+        {
+          "say": "Thank you.",
+          "expect_action": "thanks"
+        },
+        {
+          "say": "Thank you.",
+          "expect_action": "thanks",
+          "reply_has": "Anything else"
+        }
+      ]
+    },
+    {
+      "name": "closed restaurant (Bukharaa) -> closed + replacement, follow-up goes to Dosti",
+      "turns": [
+        {
+          "say": "Where is Bukharaa located?",
+          "expect_action": "closed",
+          "reply_has": "Dosti Tap and Grill is now at that address"
+        },
+        {
+          "say": "What's their phone number?",
+          "expect_action": "phone",
+          "reply_has": "770-817-1371"
+        }
+      ]
+    },
+    {
+      "name": "hand-added restaurant (Dosti) address",
+      "turns": [
+        {
+          "say": "Where is Dosti Tap and Grill?",
+          "expect_action": "address",
+          "reply_has": "3651 Peachtree Parkway"
+        }
+      ]
+    },
+    {
+      "name": "hand-added restaurant short name + phone",
+      "turns": [
+        {
+          "say": "What's the phone number for Dosti?",
+          "expect_action": "phone",
+          "reply_has": "770-817-1371"
+        }
+      ]
+    },
+    {
+      "name": "Indian search lists Dosti, not Bukharaa",
+      "turns": [
+        {
+          "say": "Indian restaurants nearby",
+          "expect_action": "find"
+        },
+        {
+          "say": "yes",
+          "expect_action": [
+            "more",
+            "no_more"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "misheard closed name 'Bukhara' still recognised as closed",
+      "turns": [
+        {
+          "say": "Is Bukhara open?",
+          "expect_action": "closed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "node/10063042944": {
+    "closed": true,
+    "note": "Bukharaa closed; replaced by Dosti Tap and Grill at the same address (user, 2026-12-01)",
+    "replaced_by": "Dosti Tap and Grill"
+  },
+  "_added": [
+    {
+      "name": "Dosti Tap and Grill",
+      "amenity": "restaurant",
+      "cuisine": "indian",
+      "phone": "+17708171371",
+      "website": "https://www.dostitapandgrill.com/",
+      "housenumber": "3651",
+      "street": "Peachtree Parkway",
+      "city": "Suwanee",
+      "postcode": "30024",
+      "lat": 34.0689989,
+      "lon": -84.1660625,
+      "note": "Replaces Bukharaa (same suite F, same TOT's team). Address/phone: Yelp, MapQuest, Postmates (2026-12-01). Hours left out until confirmed on the official site."
+    }
+  ]
+}
