@@ -7,7 +7,12 @@ agent can say "I don't have that". Hand-verified corrections live in data/overri
 and win over OSM. OSM is ODbL -- attribution is stored in the `meta` table.
 
 overrides.json (hand-edited):
-  "node/123": {"phone": "...", "address": "...", "website": "..."}  field corrections
+  "node/123": {"phone": "...", "housenumber": "...", "street": "...", "opening_hours": "...",
+               "name": "...", "aliases": ["..."], "note": "..."}
+                                       field corrections (null removes a value); aliases are
+                                       extra names callers may say ("Thai Square").
+    Applied to the OSM tags BEFORE the record is built, so the spoken answer, the hours
+    table, name/street search and the SMS text all use the corrected value.
   "node/123": {"closed": true, "note": "...", "replaced_by": "..."}  closed -> left out;
                                      the name is kept in table `closed` so callers hear it closed
   "_added": [{"name": ..., "cuisine": ..., "phone": ..., "website": ...,
@@ -154,6 +159,14 @@ def area_from(tags: dict) -> str | None:
     return tags.get("addr:street") or tags.get("addr:city")
 
 
+# overrides.json field -> OSM tag it corrects
+_TAG_FIELDS = {"name": "name", "cuisine": "cuisine", "phone": "phone", "website": "website",
+               "housenumber": "addr:housenumber", "street": "addr:street", "city": "addr:city",
+               "postcode": "addr:postcode", "opening_hours": "opening_hours"}
+# overrides.json field -> field_confidence field
+_CONF_FIELD = {"opening_hours": "opening_hours"}
+
+
 def main() -> None:
     data = json.loads(RAW.read_text())
     named = [e for e in data["elements"] if e.get("tags", {}).get("name")]
@@ -190,6 +203,18 @@ def main() -> None:
                         (t["name"], f"{e['type']}/{e['id']}", ov.get("note"), ov.get("replaced_by")))
             continue        # closed per overrides.json: not served (id slot kept)
         source = "manual" if e["type"] == "manual" else "osm"
+        okey = f"{e['type']}/{e['id']}"
+        fixes = {f: v for f, v in overrides.get(okey, {}).items() if f in _TAG_FIELDS}
+        if fixes:
+            t = dict(t)
+            for f, v in fixes.items():
+                tag = _TAG_FIELDS[f]
+                if tag in ("phone", "website"):
+                    t.pop(f"contact:{tag}", None)     # so the OSM fallback can't win
+                if v is None:
+                    t.pop(tag, None)
+                else:
+                    t[tag] = v
         lat = e.get("lat") or e.get("center", {}).get("lat")
         lon = e.get("lon") or e.get("center", {}).get("lon")
         phone = norm_phone(t.get("phone") or t.get("contact:phone"))
@@ -232,6 +257,10 @@ def main() -> None:
         als = gen_aliases(t["name"])
         for a in als:
             cur.execute("INSERT INTO aliases(restaurant_id,alias,kind) VALUES(?,?,?)", (rid, a, "auto"))
+        for extra in overrides.get(okey, {}).get("aliases", []):   # hand-added spoken names
+            for a in gen_aliases(extra) - als:
+                als.add(a)
+                cur.execute("INSERT INTO aliases(restaurant_id,alias,kind) VALUES(?,?,?)", (rid, a, "manual"))
 
         # field confidence
         fields = {
@@ -242,15 +271,20 @@ def main() -> None:
             cur.execute("INSERT INTO field_confidence(restaurant_id,field,confidence,source) VALUES(?,?,?,?)",
                         (rid, f, source if v else "missing", source if v else None))
 
-        # overrides keyed by OSM id ("node/123" or "way/123")
-        okey = f"{e['type']}/{e['id']}"
-        for f, val in overrides.get(okey, {}).items():
-            if f in ("closed", "note", "replaced_by"):
-                continue
+        # record each correction (already applied to the tags above)
+        for f, val in fixes.items():
+            if f in ("housenumber", "street", "city", "postcode"):
+                continue                          # recorded once as 'address' below
             cur.execute("INSERT INTO overrides(restaurant_id,field,value,note) VALUES(?,?,?,?)",
-                        (rid, f, val, "hand-verified"))
+                        (rid, f, val, overrides[okey].get("note", "verified")))
             cur.execute("UPDATE field_confidence SET confidence='verified',source='manual' "
-                        "WHERE restaurant_id=? AND field=?", (rid, f))
+                        "WHERE restaurant_id=? AND field=?", (rid, _CONF_FIELD.get(f, f)))
+        if any(f in fixes for f in ("housenumber", "street")):
+            addr = " ".join(x for x in (t.get("addr:housenumber"), t.get("addr:street")) if x) or None
+            cur.execute("INSERT INTO overrides(restaurant_id,field,value,note) VALUES(?,?,?,?)",
+                        (rid, "address", addr, overrides[okey].get("note", "verified")))
+            cur.execute("UPDATE field_confidence SET confidence='verified',source='manual' "
+                        "WHERE restaurant_id=? AND field='address'", (rid,))
 
         # FTS row
         cur.execute("INSERT INTO restaurants_fts(rowid,name,aliases,cuisine) VALUES(?,?,?,?)",

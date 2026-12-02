@@ -4,6 +4,83 @@
     "note": "Bukharaa closed; replaced by Dosti Tap and Grill at the same address (user, 2026-12-01)",
     "replaced_by": "Dosti Tap and Grill"
   },
+
+  "node/13287942761": {
+    "housenumber": "9630",
+    "phone": null,
+    "note": "Dutch Bros: official page https://www.dutchbros.com/locations/ga/johns-creek/9630-medlock-bridge-rd (address 9630; FAQ: shops don't have phones). 2026-12-01"
+  },
+  "way/1296380167": {
+    "housenumber": "3095",
+    "street": "Main Street, Unit 500",
+    "opening_hours": "Mo-Sa 11:00-24:00; Su 11:00-23:00",
+    "note": "Rreal Tacos Duluth: official https://www.rrealtacos.com/locations and homepage. 2026-12-01"
+  },
+  "way/389575685": {
+    "phone": "+14702923281",
+    "note": "Wendy's 4175 Pleasant Hill Rd: official https://locations.wendys.com/united-states/ga/duluth/4175-pleasant-hill-rd. 2026-12-01"
+  },
+  "node/3982946729": {
+    "phone": "+14702941133",
+    "opening_hours": "Mo-Fr 09:00-23:00; Sa 09:30-23:00; Su 09:30-22:30",
+    "note": "Subway 3455 Peachtree Industrial: official https://restaurants.subway.com/united-states/ga/duluth/3455-peachtree-industrial-blvd. 2026-12-01"
+  },
+  "node/6409086183": {
+    "phone": "+16783369401",
+    "opening_hours": "Mo-Su 09:00-22:00",
+    "note": "Subway 3651 Peachtree Pkwy: official https://restaurants.subway.com/united-states/ga/suwanee/3651-peachtree-parkway. 2026-12-01"
+  },
+  "node/4594536525": {
+    "housenumber": "5005",
+    "street": "Peachtree Parkway, Suite 860",
+    "city": "Peachtree Corners",
+    "postcode": "30092",
+    "phone": "+17704410200",
+    "note": "Lon U: https://lonu.netwaiter.com/norcross/about/ + listings (Nextdoor, restaurant.com) agree; hours left out (sources conflict). 2026-12-01"
+  },
+  "node/2801366391": {
+    "name": "Thai Squared",
+    "aliases": ["Thai Square"],
+    "note": "OSM name 'Thai 2' is Thai Squared (user, 2026-12-01). Location (Windward Pkwy, Alpharetta) and status unconfirmed, so no address/phone/hours added."
+  },
+
+  "node/13915207456": {
+    "opening_hours": "Mo-Fr 16:00-24:00; Sa 12:00-24:00; Su 12:00-23:00",
+    "note": "Ari Korean BBQ: official https://www.aristeakhouse.com/. 2026-12-01"
+  },
+  "way/413040536": {
+    "opening_hours": "Mo-Sa 06:30-22:00; Su off",
+    "note": "Chick-fil-A 3643 Peachtree Pkwy: official https://www.chick-fil-a.com/locations/ga/johns-creek. 2026-12-01"
+  },
+  "way/492113055": {
+    "opening_hours": "Mo-Sa 06:00-22:00; Su off",
+    "note": "Chick-fil-A 4285 State Bridge Rd: official https://www.chick-fil-a.com/locations/ga/alpharetta-commons. 2026-12-01"
+  },
+  "way/413040643": {
+    "opening_hours": "Mo-Th 09:00-03:00; Fr-Sa 09:00-04:00; Su 09:00-03:00",
+    "note": "Taco Bell 3579 Peachtree Pkwy: official https://locations.tacobell.com/ga/suwanee/3579-peachtree-pkwy.html (drive-thru hours). 2026-12-01"
+  },
+  "way/275860779": {
+    "opening_hours": "Mo-Th 10:00-24:00; Fr-Sa 10:00-01:00; Su 10:00-24:00",
+    "note": "Wendy's 4307 State Bridge Rd: official https://locations.wendys.com/united-states/ga/alpharetta/4307-state-bridge-road. 2026-12-01"
+  },
+  "way/413040537": {
+    "opening_hours": "Mo-Su 10:00-24:00",
+    "note": "Wendy's 3661 Peachtree Pkwy: official https://locations.wendys.com/united-states/ga/suwanee/3661-peachtree-pkwy. 2026-12-01"
+  },
+  "node/2773111404": {
+    "opening_hours": "Mo-Su 10:45-23:00",
+    "note": "Chipotle 11720 Medlock Bridge Rd: official https://locations.chipotle.com/ga/duluth/11720-medlock-bridge-rd. 2026-12-01"
+  },
+  "way/264650398": {
+    "opening_hours": "Mo-Su 10:45-23:00",
+    "note": "Chipotle 5175 Peachtree Pkwy: official https://locations.chipotle.com/ga/norcross/5175-peachtree-pkwy. 2026-12-01"
+  },
+  "node/9209059340": {
+    "opening_hours": "Mo-Th 11:00-22:00; Fr 11:00-23:00; Sa 10:00-23:00; Su 10:00-22:00",
+    "note": "Firebirds Peachtree Corners: official https://firebirdsrestaurants.com/peachtree-corners. 2026-12-01"
+  },
+
   "_added": [
     {
       "name": "Dosti Tap and Grill",
